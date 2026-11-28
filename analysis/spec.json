@@ -1,0 +1,319 @@
+{
+ "version": "p01b-draft3-2026-11-24",
+ "prereg_sections": {
+  "ecgdmmld": "PREREG2.md §3.2、§3.5、§3.7、§四",
+  "ecgcipa": "PREREG2.md §3.3、§四",
+  "decoder": "PREREG2.md §3.4",
+  "signal_qc": "PREREG_phase1.md “QC 与缺失处理”",
+  "preprocessing": "PREREG_phase1.md “主预处理” + PREREG2.md §3.4",
+  "statistics": "PREREG2.md §3.6、§3.5 小样本",
+  "precision": "PREREG2.md §四 最后一条、§五.6"
+ },
+ "trials": {
+  "ecgdmmld": {
+   "subject_col": "RANDID",
+   "period_col": "TRTA",
+   "tpt_col": "TPT",
+   "record_col": "EGREFID",
+   "periods": {
+    "active": "Dofetilide",
+    "comparator": "Placebo"
+   },
+   "baseline": {
+    "tpt": -0.5,
+    "flag_col": "BASELINE",
+    "flag_value": "Y"
+   },
+   "window_tpts": [
+    6.5,
+    7.0,
+    7.5,
+    8.0
+   ],
+   "morning_window_tpts": [
+    1.5,
+    2.0,
+    2.5,
+    3.0
+   ],
+   "records_per_point": 3,
+   "records_path_template": "raw/{subject}/{record}",
+   "structural_columns": [
+    "EGREFID",
+    "RANDID",
+    "ARMCD",
+    "VISIT",
+    "TRTA",
+    "TPT",
+    "BASELINE"
+   ],
+   "qt_columns": [
+    "EGREFID",
+    "RANDID",
+    "TRTA",
+    "TPT",
+    "BASELINE",
+    "RR",
+    "QT"
+   ],
+   "forbidden_columns": [
+    "PR",
+    "QRS",
+    "JTPEAK",
+    "TPEAKTEND",
+    "TPEAKTPEAKP",
+    "ERD_30",
+    "LRD_30",
+    "Twave_amplitude",
+    "Twave_asymmetry",
+    "Twave_flatness",
+    "DOF",
+    "LIDO",
+    "MEXI",
+    "MOXI",
+    "MOXI.M2",
+    "DILT",
+    "AGE",
+    "SEX",
+    "HGHT",
+    "WGHT",
+    "SYSBP",
+    "DIABP",
+    "RACE",
+    "ETHNIC",
+    "PCSTRESN",
+    "PCSTRESU"
+   ],
+   "min_complete_subjects": 18,
+   "target_complete_subjects": 20,
+   "margin_years": 5.0,
+   "has_qt_gate": true
+  },
+  "ecgcipa": {
+   "subject_col": "USUBJID",
+   "period_col": "APERIOD",
+   "tpt_col": "ATPT",
+   "tpt_num_col": "ATPTN",
+   "record_col": "EGREFID",
+   "param_col": "PARAMCD",
+   "part2_subject_prefix": "2",
+   "day_col": "APERDAY",
+   "day_value": 1,
+   "replicate_col": "EGREPNUM",
+   "replicates": [
+    1,
+    2,
+    3
+   ],
+   "dtype_col": "DTYPE",
+   "dtype_excluded": [
+    "AVERAGE"
+   ],
+   "exclude_atpt_values": [
+    "Baseline"
+   ],
+   "periods": {
+    "active": "Dofetilide",
+    "comparator": "Diltiazem"
+   },
+   "publisher_label_map": {
+    "version": "B-20261127",
+    "source": "作者确认 2026-11-27 17:37 PST",
+    "map": {
+     "Diltiazem+Dofetilide": "Diltiazem"
+    }
+   },
+   "baseline_tpts": [
+    -1.0,
+    -0.5,
+    0.0
+   ],
+   "window_tpts": [
+    2.0,
+    2.5,
+    3.5,
+    4.5,
+    5.0,
+    6.0
+   ],
+   "records_per_point": 3,
+   "records_path_template": "raw/{subject}/{record}",
+   "structural_columns": [
+    "USUBJID",
+    "TRTA",
+    "PARAMCD",
+    "APERIOD",
+    "ATPT",
+    "ATPTN",
+    "APERDAY",
+    "EGREPNUM",
+    "DTYPE",
+    "EGREFID"
+   ],
+   "adsl_columns": [
+    "USUBJID",
+    "TRT01P",
+    "TRT02P"
+   ],
+   "forbidden_columns": [
+    "AVAL",
+    "AVALC",
+    "EGSTRESU",
+    "BASE",
+    "CHG",
+    "BASETYPE",
+    "COMP",
+    "COMPBASE",
+    "COMPCHG",
+    "CCOMPCHG",
+    "AGE",
+    "SEX",
+    "RACE",
+    "ETHNIC"
+   ],
+   "min_complete_descriptive": 10,
+   "margin_years": 5.0,
+   "has_qt_gate": false
+  }
+ },
+ "decoder": {
+  "supported_fmts": {
+   "16": {
+    "dtype": "<i2"
+   },
+   "32": {
+    "dtype": "<i4"
+   }
+  },
+  "units_to_mV": {
+   "mV": 1.0,
+   "uV": 0.001,
+   "µV": 0.001,
+   "V": 1000.0
+  },
+  "required_fs": 1000.0,
+  "required_sig_len": 10000
+ },
+ "leads": {
+  "required": [
+   "DI",
+   "DII",
+   "DIII",
+   "AVR",
+   "AVL",
+   "AVF",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "V5",
+   "V6"
+  ],
+  "rename": {
+   "I": "DI",
+   "II": "DII",
+   "III": "DIII"
+  }
+ },
+ "signal_qc": {
+  "min_ptp_mV": 0.01,
+  "max_abs_mV": 20.0
+ },
+ "preprocessing": {
+  "new_freq": 400,
+  "new_len": 4096,
+  "scale": 2.0,
+  "use_all_leads": true,
+  "remove_baseline": false,
+  "source_len_after_resample": 4000
+ },
+ "qt_gate": {
+  "min_pairs": 2,
+  "ci_level": 0.975,
+  "missing_tokens": [
+   "",
+   "NA"
+  ]
+ },
+ "statistics": {
+  "ci_level": 0.975,
+  "min_complete_subjects": 18
+ },
+ "precision": {
+  "halfwidth_max_years": 2.0
+ },
+ "stages": [
+  "roster",
+  "qt_gate",
+  "age_inference",
+  "analyze"
+ ],
+ "inputs": {
+  "roles": [
+   "ecgdmmld_clinical",
+   "ecgdmmld_records",
+   "ecgdmmld_sha256sums",
+   "ecgcipa_adeg",
+   "ecgcipa_adsl",
+   "ecgcipa_records",
+   "ecgcipa_sha256sums",
+   "spec_copy"
+  ],
+  "manifest_entry_filenames": {
+   "ecgdmmld_clinical": "ecgdmmld_clinical.csv",
+   "ecgdmmld_records": "ecgdmmld_records.csv",
+   "ecgdmmld_sha256sums": "ecgdmmld_sha256sums.txt",
+   "ecgcipa_adeg": "ecgcipa_adeg.csv",
+   "ecgcipa_adsl": "ecgcipa_adsl.csv",
+   "ecgcipa_records": "ecgcipa_records.csv",
+   "ecgcipa_sha256sums": "ecgcipa_sha256sums.txt",
+   "spec_copy": "spec_copy.json"
+  }
+ },
+ "required_code_files": [
+  "analysis/__init__.py",
+  "analysis/gate.py",
+  "analysis/spec.py",
+  "analysis/spec.json",
+  "analysis/entry_points.json",
+  "analysis/roster.py",
+  "analysis/decode.py",
+  "analysis/predictor.py",
+  "analysis/qtgate.py",
+  "analysis/summarize.py",
+  "analysis/stats.py",
+  "analysis/synth.py",
+  "analysis/reporting.py",
+  "analysis/cli.py",
+  "analysis/acceptance.py",
+  "analysis/tests/conftest.py",
+  "analysis/tests/test_smoke.py",
+  "analysis/tests/test_decode.py",
+  "analysis/tests/test_stats.py",
+  "analysis/tests/test_roster.py",
+  "analysis/tests/test_qtgate.py",
+  "analysis/tests/test_pipeline.py",
+  "analysis/tests/test_gate.py",
+  "analysis/tests/test_acceptance.py",
+  "analysis/tests/test_cli_real_e2e.py",
+  "analysis/tests/test_mutation.py",
+  "analysis/tests/test_entrypoints.py",
+  "analysis/tests/test_fix1_regressions.py",
+  "analysis/tests/test_final_regressions.py",
+  "analysis/tests/test_final2_regressions.py",
+  "analysis/tests/test_final3_regressions.py",
+  "analysis/tests/test_agy1_regressions.py"
+  ,"analysis/tests/test_agy2_regressions.py"
+  ,"analysis/tests/test_fix3_regressions.py"
+  ,"analysis/tests/test_postreg_fix1.py"
+  ,"analysis/tests/test_postreg_fix2.py"
+  ,"analysis/tests/test_postreg_fix3.py"
+  ,"analysis/tests/test_postreg_fix4.py"
+  ,"analysis/tests/test_postreg_labelmap.py"
+  ,"analysis/tests/test_postreg_atpt.py"
+ ],
+ "outputs": {
+  "formal_dir": "results_formal",
+  "synthetic_dir": "analysis/results_synthetic"
+ }
+}

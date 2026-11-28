@@ -1,0 +1,22 @@
+{
+  "comment": "入口清单（合同一.1）：闭集；真实模式在这些函数里第一步调用放行函数。静态检查测试扫描此清单之外的直接读写调用。",
+  "read_entries": [
+    "analysis/loader.py::read_role_table",
+    "analysis/loader.py::load_input_frames"
+  ],
+  "write_entries": [
+    "analysis/reporting.py::write_results"
+  ],
+  "aux_entries": [
+    "analysis/cli.py::main",
+    "analysis/acceptance.py::main",
+    "analysis/estimate.py::run_full_analysis",
+    "analysis/estimate.py::estimate_delta",
+    "analysis/reporting.py::tables_from_results",
+    "analysis/reporting.py::blank_templates",
+    "analysis/synth.py::write_synthetic_xpt"
+  ],
+  "gate_function": "analysis/gate.py::request_grant",
+  "synthetic_grant": "analysis/gate.py::synthetic_grant",
+  "note": "放行函数只有 request_grant 一个，无 _for_test 变体；synthetic_grant 只产生合成模式凭据，不能放行真实读取。"
+}
